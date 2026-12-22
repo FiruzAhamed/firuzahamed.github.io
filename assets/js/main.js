@@ -3,16 +3,7 @@
   'use strict';
 
   var nav = document.querySelector('.nav');
-  var links = document.getElementById('navLinks');
-  var toggle = document.getElementById('navToggle');
   var toTop = document.getElementById('toTop');
-
-  if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
 
   function onScroll() {
     if (nav) nav.classList.toggle('is-stuck', window.scrollY > 8);
