@@ -337,6 +337,7 @@ h3.sub-title {
 .pub-nav .count { color: var(--faint); margin-left: .3rem; }
 
 .pub { display: grid; grid-template-columns: 62px 1fr; gap: 1.25rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line-soft); }
+.pub-plain { grid-template-columns: 1fr; }
 .pub:last-child { border-bottom: none; }
 .pub-year { font-family: var(--sans); font-size: .82rem; color: var(--faint); padding-top: .16rem; }
 .pub-body { font-size: .935rem; line-height: 1.72; color: var(--slate); }
@@ -357,6 +358,9 @@ h3.sub-title {
   padding: .16rem .45rem; border-radius: 3px;
 }
 .status-review { background: var(--accent-tint); color: var(--accent); }
+.status-rev { background: var(--accent); color: #fff; }
+.status-editor { background: #e4e6fa; color: #3a3f94; }
+.pub-note { font-size: .86rem; color: var(--faint); }
 .status-sub { background: var(--brass-tint); color: var(--brass); }
 
 /* ── Talks & events ──────────────────────────────────────────────────────── */
