@@ -42,4 +42,56 @@
   document.querySelectorAll('.event-photos img').forEach(function (img) {
     img.onerror = function () { this.onerror = null; this.src = placeholder(420, 260, 'Photo'); };
   });
+
+  // Talks & Events: filter buttons.
+  var filters = document.getElementById('eventFilters');
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      filters.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      document.querySelectorAll('.event').forEach(function (ev) {
+        ev.hidden = btn.dataset.filter !== 'all' && ev.dataset.kind !== btn.dataset.filter;
+      });
+    });
+  }
+
+  // Photo viewer. Without JavaScript the links simply open the photo.
+  var photoLinks = document.querySelectorAll('.event-photos a');
+  if (photoLinks.length && window.HTMLDialogElement) {
+    var viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    viewer.setAttribute('aria-label', 'Photo viewer');
+    viewer.innerHTML = '<img alt=""><div class="viewer-bar"><p></p>' +
+      '<button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button>' +
+      '<button type="button" data-close>Close</button></div>';
+    document.body.appendChild(viewer);
+    var group = [], at = 0;
+    var show = function (i) {
+      at = (i + group.length) % group.length;
+      var alt = group[at].querySelector('img').alt;
+      viewer.querySelector('img').src = group[at].href;
+      viewer.querySelector('img').alt = alt;
+      viewer.querySelector('p').textContent = alt;
+      viewer.querySelectorAll('[data-step]').forEach(function (b) { b.hidden = group.length < 2; });
+    };
+    photoLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        group = Array.prototype.slice.call(a.parentNode.querySelectorAll('a'));
+        show(group.indexOf(a));
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', function (e) {
+      if (e.target === viewer || e.target.hasAttribute('data-close')) viewer.close();
+      else if (e.target.dataset.step) show(at + Number(e.target.dataset.step));
+    });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+  }
 })();
