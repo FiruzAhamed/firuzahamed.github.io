@@ -357,6 +357,9 @@ h3.sub-title {
   padding: .16rem .45rem; border-radius: 3px;
 }
 .status-review { background: var(--accent-tint); color: var(--accent); }
+.status-rev { background: var(--accent); color: #fff; }
+.status-editor { background: #e4e6fa; color: #3a3f94; }
+.pub-note { font-size: .86rem; color: var(--faint); }
 .status-sub { background: var(--brass-tint); color: var(--brass); }
 
 /* ── Talks & events ──────────────────────────────────────────────────────── */
